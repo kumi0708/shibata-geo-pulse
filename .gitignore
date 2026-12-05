@@ -1,0 +1,5 @@
+node_modules
+dist
+*.tsbuildinfo
+data/source/opengeoworld/*.glb
+data/source/opengeoworld/*.geojson
