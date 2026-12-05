@@ -1,5 +1,7 @@
 # SHIBATA GEO PULSE
 
+**アプリを開く: [https://kumi0708.github.io/shibata-geo-pulse/](https://kumi0708.github.io/shibata-geo-pulse/)**
+
 **言語: 日本語 | [English](README.en.md)**
 
 **数字が、街の形になる。**
