@@ -29,4 +29,3 @@ describe('OpenGeoWorld official export', () => {
     expect(roads.source.source).toContain('OpenGeoWorld');
   });
 });
-

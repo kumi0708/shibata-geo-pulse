@@ -51,4 +51,3 @@ export async function loadFileBundle(file:File):Promise<Dataset[]> {
   if (!results.length) throw new Error('OpenGeoWorld出力に描画可能な地物がありません。');
   return results;
 }
-

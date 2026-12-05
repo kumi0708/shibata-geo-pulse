@@ -64,4 +64,3 @@ for layer, features in sorted(groups.items()):
     path.write_text(json.dumps({'type': 'FeatureCollection', 'metadata': metadata,
                                 'opengeoworld': info, 'features': features}, ensure_ascii=False, separators=(',', ':')))
     print(path, len(features))
-
