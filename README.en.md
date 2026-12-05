@@ -8,9 +8,9 @@
 
 SHIBATA GEO PULSE is a web app for exploring a real [OpenGeoWorld](https://urbangeoanalytics.com/opengeoworld/) export for Shibata, Niigata, Japan, in 3D. Switch between buildings, terrain, urban density, roads, green space, and water. See spatial patterns through shape and color while checking the underlying numbers and data sources. Its console inspired interface puts the 3D scene at the center.
 
-An OpenGeoWorld 1.0.1 GeoJSON and GLB export centered on Shibata City Hall with a 500 m radius is bundled, so you can explore it immediately after launch. You can also load your own GLB, GeoJSON, and 3D Tiles data. Rendering and calculations run in the browser; using the app does not require a backend or an API key.
+OpenGeoWorld 1.0.1 GeoJSON and GLB exports for Shibata Station front and Shibata City Hall, each with a 500 m radius, are bundled. The station front is shown at launch; switch areas at the top. You can also load your own GLB, GeoJSON, and 3D Tiles data. Rendering and calculations run in the browser; using the app does not require a backend or an API key.
 
-> **Coverage:** The bundled data covers only part of central Shibata. OpenGeoWorld estimated every building height in this export; these are not measured heights. Building counts and density figures are **not** citywide totals.
+> **Coverage:** The bundled data covers only the 500 m areas around Shibata Station front and City Hall. OpenGeoWorld estimated every building height in these exports; these are not measured heights. Building counts and density figures are **not** citywide totals.
 
 ## Getting started
 
@@ -70,6 +70,10 @@ Displays tree points and green space polygons from the OpenGeoWorld export. Of 3
 Displays rivers, waterways, and water polygons from the OpenGeoWorld export. The panel shows registered river and waterway records and length, plus water polygons and area. Overlay water in terrain mode to inspect its position relative to elevation.
 
 ## Bundled data and attribution
+
+The app opens with Shibata Station front; switch to City Hall at the top. On December 5, 2026, the official OpenGeoWorld 1.0.1 app generated a 500 m radius around the station underpass (37.9439691° N, 139.3349158° E). Original exports are `public/data/shibata-station-opengeoworld-original.geojson` and `public/data/shibata-station-opengeoworld.glb`. Clipped layers contain 110 buildings, 282 road segments, 14 railway segments, 339 tree points, and 36 green space polygons. There are no water features in this export, so Water mode is unavailable at Station front. Station terrain mode uses 12,288 valid GSI DEM5A samples obtained separately.
+
+The table below describes City Hall.
 
 On December 5, 2026, the official OpenGeoWorld 1.0.1 web app was used to build a 500 m radius around Shibata City Hall (37.9479889° N, 139.3270724° E). The original exports are bundled as `public/data/shibata-opengeoworld-original.geojson` and `public/data/shibata-opengeoworld.glb`. Some roads in the original GeoJSON extend beyond the selected area, so app layers are clipped to the export's area polygon. The original feature `source`, `*_from`, and OpenGeoWorld attribution are retained.
 

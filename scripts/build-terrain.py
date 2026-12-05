@@ -1,7 +1,8 @@
 """Sample GSI DEM5A elevation tiles around Shibata city hall."""
-import json,math,urllib.request
+import json,math,urllib.request,sys
 from pathlib import Path
-BBOX=(139.322,37.943,139.335,37.951)
+BBOX=tuple(map(float,sys.argv[1].split(','))) if len(sys.argv)>1 else (139.322,37.943,139.335,37.951)
+OUTPUT=sys.argv[2] if len(sys.argv)>2 else 'public/data/shibata-gsi-terrain.json'
 WIDTH,HEIGHT=128,96
 ZOOM=15
 cache={}
@@ -32,7 +33,7 @@ for row in range(1,HEIGHT-1):
   if any(v is None for v in neighbors):continue
   dx=(neighbors[1]-neighbors[0])/(2*step_x);dz=(neighbors[3]-neighbors[2])/(2*step_z)
   slopes.append(math.degrees(math.atan(math.hypot(dx,dz))))
-metadata={'name':'GSI DEM5A 標高タイル','source':'国土地理院 標高タイル（基盤地図情報数値標高モデル DEM5A）','sourceUrl':'https://maps.gsi.go.jp/development/ichiran.html','specUrl':'https://maps.gsi.go.jp/development/demtile.html','license':'国土地理院コンテンツ利用規約','crs':'WGS84経緯度 / Web Mercatorタイル','quality':'measured','coverage':'139.322–139.335E、37.943–37.951N。標高タイルを約9m間隔で抽出。','verticalUnit':'m','sampledAt':'2026-12-04'}
+metadata={'name':'GSI DEM5A 標高タイル','source':'国土地理院 標高タイル（基盤地図情報数値標高モデル DEM5A）','sourceUrl':'https://maps.gsi.go.jp/development/ichiran.html','specUrl':'https://maps.gsi.go.jp/development/demtile.html','license':'国土地理院コンテンツ利用規約','crs':'WGS84経緯度 / Web Mercatorタイル','quality':'measured','coverage':f'{BBOX[0]:.5f}–{BBOX[2]:.5f}E、{BBOX[1]:.5f}–{BBOX[3]:.5f}N。標高タイルから抽出。','verticalUnit':'m','sampledAt':'2026-12-05'}
 output={'width':WIDTH,'height':HEIGHT,'bounds':BBOX,'elevation':values,'statistics':{'count':len(valid),'missing':len(values)-len(valid),'min':min(valid),'max':max(valid),'mean':sum(valid)/len(valid),'slopeCount':len(slopes),'meanSlope':sum(slopes)/len(slopes),'maxSlope':max(slopes)},'metadata':metadata}
-Path('public/data/shibata-gsi-terrain.json').write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')))
+Path(OUTPUT).write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')))
 print(len(valid),len(values)-len(valid),min(valid),max(valid),len(slopes))

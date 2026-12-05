@@ -8,6 +8,8 @@ from shapely.geometry import shape, mapping
 from shapely.ops import unary_union
 
 source = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+prefix = sys.argv[2] if len(sys.argv) > 2 else 'shibata-ogw'
+label = sys.argv[3] if len(sys.argv) > 3 else 'Shibata City Hall'
 if not source or not source.is_file():
     raise SystemExit('Usage: python3 scripts/prepare-opengeoworld.py <export.geojson>')
 original = json.loads(source.read_text())
@@ -53,14 +55,14 @@ for layer, features in sorted(groups.items()):
         'license': 'OpenGeoWorld MIT; underlying OSM ODbL and GSI terms (see attribution)',
         'quality': 'estimated' if layer == 'buildings' else 'unknown',
         'crs': 'EPSG:4326',
-        'coverage': f"Shibata City Hall, {info.get('radius_m')} m radius; origin {origin.get('lat')}, {origin.get('lon')}; clipped to exported area polygon",
+        'coverage': f"{label}, {info.get('radius_m')} m radius; origin {origin.get('lat')}, {origin.get('lon')}; clipped to exported area polygon",
         'height': 'total_height_m = min_height_m + height_m + roof_height_m; height_from retained per feature' if layer == 'buildings' else None,
         'heightUnit': 'm' if layer == 'buildings' else None,
         'derived': 'Clipped to the OpenGeoWorld area polygon; feature source and *_from fields retained',
         'attribution': info.get('attribution'),
         'provenance': info.get('provenance'),
     }
-    path = output / f'shibata-ogw-{layer}.geojson'
+    path = output / f'{prefix}-{layer}.geojson'
     path.write_text(json.dumps({'type': 'FeatureCollection', 'metadata': metadata,
                                 'opengeoworld': info, 'features': features}, ensure_ascii=False, separators=(',', ':')))
     print(path, len(features))
