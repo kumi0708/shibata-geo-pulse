@@ -1,1 +1,1 @@
-OpenGeoWorldからエクスポートした実データはリポジトリに含めません。画面からローカルのGLBまたはWGS84 GeoJSONを読み込んでください。GLBとGeoJSONの位置合わせは原点情報が確認できるまで自動では行いません。
+OpenGeoWorld 1.0.1の公式Webアプリで新発田市役所（37.9479889, 139.3270724）から半径500mを生成し、GeoJSONとGLBを `public/data/` に同梱しました。原本GeoJSONは `shibata-opengeoworld-original.geojson`、モデルは `shibata-opengeoworld.glb` です。GeoJSONは `scripts/prepare-opengeoworld.py` で範囲内に切り取り、レイヤー別ファイルに分けています。建物高さは元の出力でも推定値です。

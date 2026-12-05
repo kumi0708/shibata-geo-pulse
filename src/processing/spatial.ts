@@ -10,7 +10,7 @@ export function densityLayer(dataset:GeoDataset,cellMeters:number){const [west,s
 export function roadLengthsByType(features: GeoFeature[]): { type: string; count: number; kilometres: number }[] {
   const groups = new Map<string, { count: number; kilometres: number }>();
   for (const feature of features) {
-    const type = String(feature.properties?.highway ?? 'unknown');
+    const type = String(feature.properties?.highway ?? feature.properties?.kind ?? 'unknown');
     const current = groups.get(type) ?? { count: 0, kilometres: 0 };
     current.count += 1;
     current.kilometres += lineKilometres([feature]);
